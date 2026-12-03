@@ -24,13 +24,7 @@ class ScholarshipCalculator
                 continue;
             }
 
-            $minimumAmount = (float) $band['minimum_amount'];
-            $maximumAmount = (float) $band['maximum_amount'];
-            $range = (float) $band['maximum_average'] - (float) $band['minimum_average'];
-            $progress = $range > 0 ? ($average - $band['minimum_average']) / $range : 0;
-            $amount = round($minimumAmount + $progress * ($maximumAmount - $minimumAmount), 2);
-
-            return new ScholarshipResult($average, $amount, $minimumAmount, $maximumAmount);
+            return new ScholarshipResult($average, (float) $band['amount']);
         }
 
         return new ScholarshipResult($average, 0);

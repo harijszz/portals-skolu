@@ -21,26 +21,18 @@ class ScholarshipCalculatorTest extends TestCase
         return [
             'bez atzīmēm' => [null, 0.0],
             'zem četrām' => [3.99, 0.0],
-            'četru apakšrobeža' => [4.0, 16.0],
-            'pirmā diapazona vidus' => [4.5, 23.07],
-            'pirmā diapazona beigas' => [4.99, 30.0],
-            'otro diapazonu sākums' => [5.0, 31.0],
-            'otro diapazonu beigas' => [5.99, 50.0],
-            'trešā diapazona vidus' => [7.0, 65.57],
-            'trešā diapazona beigas' => [7.99, 80.0],
-            'ceturtā diapazona beigas' => [8.99, 100.0],
-            'piektā diapazona vidus' => [9.5, 110.5],
-            'desmit punkti' => [10.0, 120.0],
-            'noapalošana uz leju' => [4.994, 30.0],
-            'noapalošana uz augšu' => [4.995, 31.0],
+            'pirmā diapazona sākums' => [4.0, 16.0],
+            'pirmā diapazona vidus' => [4.5, 16.0],
+            'pirmā diapazona beigas' => [5.99, 16.0],
+            'otrā diapazona sākums' => [6.0, 41.0],
+            'otrā diapazona vidus' => [6.5, 41.0],
+            'otrā diapazona beigas' => [7.99, 41.0],
+            'trešā diapazona sākums' => [8.0, 81.0],
+            'trešā diapazona vidus' => [8.5, 81.0],
+            'trešā diapazona beigas' => [9.99, 81.0],
+            'desmit punkti' => [10.0, 81.0],
+            'noapalošana uz leju' => [5.994, 16.0],
+            'noapalošana uz augšu' => [5.995, 41.0],
         ];
-    }
-
-    public function test_it_returns_the_matching_amount_range(): void
-    {
-        $result = app(ScholarshipCalculator::class)->calculate(8.5);
-
-        $this->assertSame(81.0, $result->minimumAmount);
-        $this->assertSame(100.0, $result->maximumAmount);
     }
 }

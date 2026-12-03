@@ -48,7 +48,7 @@ class StudentMonthlyMetricsServiceTest extends TestCase
         );
 
         $this->assertSame(7.0, $metrics->average);
-        $this->assertSame(65.57, $metrics->scholarship->amount);
+        $this->assertSame(41.0, $metrics->scholarship->amount);
         $this->assertCount(2, $metrics->grades);
         $this->assertCount(1, $metrics->subjectAverages);
         $this->assertSame(7.0, $metrics->subjectAverages->first()['average']);
@@ -82,6 +82,6 @@ class StudentMonthlyMetricsServiceTest extends TestCase
         );
 
         $this->assertSame(6.0, $august->average);
-        $this->assertSame(51.0, $august->scholarship->amount);
+        $this->assertSame(41.0, $august->scholarship->amount);
     }
 }

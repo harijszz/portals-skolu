@@ -47,7 +47,7 @@ class ScholarshipPageTest extends TestCase
         $response->assertOk()
             ->assertSee('Stipendijas kalkulators')
             ->assertSee('7,00')
-            ->assertSee('65,57')
+            ->assertSee('41,00')
             ->assertSee('Kontroldarba: procenti')
             ->assertDontSee('Citas skolēna atzīme');
     }

@@ -39,12 +39,6 @@
             <div class="mt-1 text-3xl font-bold text-green-600">
                 {{ number_format($metrics->scholarship->amount, 2, ',', '.') }} €
             </div>
-            @if ($metrics->scholarship->minimumAmount !== null)
-                <div class="mt-1 text-xs text-gray-500">
-                    Diapazons:
-                    {{ number_format($metrics->scholarship->minimumAmount, 0) }}–{{ number_format($metrics->scholarship->maximumAmount, 0) }} €
-                </div>
-            @endif
         </div>
         <div class="rounded bg-white p-5 shadow">
             <div class="text-sm text-gray-500">Ieskaitītās atzīmes</div>
