@@ -26,7 +26,7 @@ class SchoolDemoSeederTest extends TestCase
             Subject::query()->pluck('name')->unique()->sort()->values()->all(),
         );
         $this->assertSame(12, User::query()->where('email', 'j.berzins@gmail.com')->first()->subjects()->count());
-        $this->assertSame(6, Grade::query()->pluck('date')->map(
+        $this->assertGreaterThanOrEqual(6, Grade::query()->pluck('date')->map(
             fn ($date) => $date->format('Y-m'),
         )->unique()->count());
     }
@@ -43,6 +43,23 @@ class SchoolDemoSeederTest extends TestCase
         $this->assertSame(120, Subject::query()->get()->unique(
             fn (Subject $subject) => $subject->user_id.':'.$subject->name,
         )->count());
+    }
+
+    public function test_each_subject_has_about_four_grades_per_semester(): void
+    {
+        $this->seed();
+
+        foreach (Subject::query()->with('grades')->get() as $subject) {
+            $gradeCount = $subject->grades->count();
+
+            if ($subject->semester === 'whole_year') {
+                $this->assertGreaterThanOrEqual(6, $gradeCount);
+                $this->assertLessThanOrEqual(10, $gradeCount);
+            } else {
+                $this->assertGreaterThanOrEqual(3, $gradeCount);
+                $this->assertLessThanOrEqual(5, $gradeCount);
+            }
+        }
     }
 
     public function test_demo_grades_are_diverse_and_not_all_high(): void

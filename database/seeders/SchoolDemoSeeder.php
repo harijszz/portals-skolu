@@ -13,9 +13,39 @@ class SchoolDemoSeeder extends Seeder
     public function run(): void
     {
         $faker = FakerFactory::create('lv_LV');
-        $currentMonth = Carbon::now()->startOfMonth();
-        $months = collect(range(5, 0))
-            ->map(fn (int $monthsAgo) => $currentMonth->copy()->subMonths($monthsAgo));
+        $now = Carbon::now();
+        $year = $now->year;
+        $month = $now->month;
+
+        if ($month >= 9 || $month === 1) {
+            $currentKey = '1';
+            $previousKey = '2';
+            $currentStart = Carbon::create($month >= 9 ? $year : $year - 1, 9, 1);
+            $currentEnd = Carbon::create($month >= 9 ? $year + 1 : $year, 1, 31);
+            $previousStart = Carbon::create($currentStart->year, 2, 1);
+            $previousEnd = Carbon::create($currentStart->year, 6, 30);
+        } else {
+            $currentKey = '2';
+            $previousKey = '1';
+            $currentStart = Carbon::create($year, 2, 1);
+            $currentEnd = Carbon::create($year, 6, 30);
+            $previousStart = Carbon::create($year - 1, 9, 1);
+            $previousEnd = Carbon::create($year, 1, 31);
+        }
+
+        $semesters = collect([
+            [
+                'key' => $previousKey,
+                'start' => $previousStart,
+                'end' => $previousEnd,
+            ],
+            [
+                'key' => $currentKey,
+                'start' => $currentStart,
+                'end' => $currentEnd->greaterThan($now) ? $now : $currentEnd,
+            ],
+        ])->filter(fn (array $semester) => $semester['start']->lessThanOrEqualTo($semester['end']));
+
         $students = [
             ['name' => 'Janis Berzins', 'email' => 'j.berzins@gmail.com', 'password' => 'janis123', 'ability' => 7.6],
             ['name' => 'Anna Ozolina', 'email' => 'anna.ozolina@gmail.com', 'password' => 'anna1234', 'ability' => 2.6],
@@ -49,19 +79,26 @@ class SchoolDemoSeeder extends Seeder
                     'passing_grade' => 4,
                 ]);
                 $subjectAbility = $studentAbility + $faker->randomFloat(1, -1.2, 1.2);
+                $subjectSemesters = $semesters->filter(
+                    fn (array $semester) => $subject->semester === 'whole_year' || $subject->semester === $semester['key'],
+                );
 
-                foreach ($months as $month) {
-                    $gradeCount = $faker->boolean(70) ? 1 : 2;
+                foreach ($subjectSemesters as $semester) {
+                    $gradeCount = $faker->numberBetween(3, 5);
+                    $isCurrentSemester = $semester['key'] === $currentKey
+                        && $now->betweenIncluded($semester['start'], $semester['end']);
 
                     for ($gradeIndex = 0; $gradeIndex < $gradeCount; $gradeIndex++) {
                         $value = max(1, min(10, (int) round($subjectAbility + $faker->randomFloat(1, -2.5, 2.5))));
                         $description = $faker->boolean(65) && $subjectData['topics'] !== []
                             ? 'Kontroldarba: '.$faker->randomElement($subjectData['topics'])
                             : $faker->randomElement($descriptions);
-                        $date = $faker->dateTimeBetween(
-                            $month->copy()->startOfMonth()->format('Y-m-d'),
-                            $month->copy()->endOfMonth()->format('Y-m-d'),
-                        );
+                        $date = $isCurrentSemester && $gradeIndex === $gradeCount - 1
+                            ? $faker->dateTimeBetween($now->copy()->startOfMonth()->toDateString(), $now->toDateString())
+                            : $faker->dateTimeBetween(
+                                $semester['start']->toDateString(),
+                                $semester['end']->toDateString(),
+                            );
 
                         $subject->grades()->create([
                             'value' => $value,
