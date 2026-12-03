@@ -13,17 +13,17 @@ class GradeController extends Controller
 {
     public function index(?Subject $subject = null): View
     {
-        $subjectIds = Auth::user()->subjects()->pluck('id');
-
         if ($subject && $subject->exists) {
-            $grades = Grade::where('subject_id', $subject->id)
-                ->whereIn('subject_id', $subjectIds)
-                ->with('subject')->latest()->get();
-        } else {
-            $grades = Grade::whereIn('subject_id', $subjectIds)
-                ->with('subject')->latest()->get();
+            $subject = Auth::user()->subjects()->findOrFail($subject->id);
         }
 
+        $grades = Auth::user()->grades()->with('subject');
+
+        if ($subject) {
+            $grades->where('subject_id', $subject->id);
+        }
+
+        $grades = $grades->latest()->get();
         $subjects = Auth::user()->subjects()->orderBy('name')->get();
 
         return view('grades.index', compact('grades', 'subjects', 'subject'));
@@ -32,6 +32,10 @@ class GradeController extends Controller
     public function create(?Subject $subject = null): View
     {
         $subjects = Auth::user()->subjects()->orderBy('name')->get();
+
+        if ($subject && $subject->exists) {
+            $subject = $subjects->firstWhere('id', $subject->id) ?? abort(404);
+        }
 
         return view('grades.create', compact('subjects', 'subject'));
     }
@@ -45,14 +49,14 @@ class GradeController extends Controller
             'date' => 'nullable|date',
         ]);
 
-        $subject = Auth::user()->subjects()->findOrFail($validated['subject_id']);
-        $subject->grades()->create($validated);
+        Auth::user()->subjects()->findOrFail($validated['subject_id'])->grades()->create($validated);
 
         return redirect()->route('grades.index')->with('success', 'Atzīme pievienota!');
     }
 
     public function edit(Grade $grade): View
     {
+        $grade = $this->userGrade($grade);
         $subjects = Auth::user()->subjects()->orderBy('name')->get();
 
         return view('grades.edit', compact('grade', 'subjects'));
@@ -67,15 +71,21 @@ class GradeController extends Controller
             'date' => 'nullable|date',
         ]);
 
-        $grade->update($validated);
+        Auth::user()->subjects()->findOrFail($validated['subject_id']);
+        $this->userGrade($grade)->update($validated);
 
         return redirect()->route('grades.index')->with('success', 'Atzīme atjaunināta!');
     }
 
     public function destroy(Grade $grade): RedirectResponse
     {
-        $grade->delete();
+        $this->userGrade($grade)->delete();
 
         return redirect()->route('grades.index')->with('success', 'Atzīme dzēsta!');
+    }
+
+    private function userGrade(Grade $grade): Grade
+    {
+        return Auth::user()->grades()->findOrFail($grade->id);
     }
 }

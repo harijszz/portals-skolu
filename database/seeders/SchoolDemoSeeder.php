@@ -16,23 +16,29 @@ class SchoolDemoSeeder extends Seeder
         $currentMonth = Carbon::now()->startOfMonth();
         $months = collect(range(5, 0))
             ->map(fn (int $monthsAgo) => $currentMonth->copy()->subMonths($monthsAgo));
-        $abilities = [8.2, 3.8, 4.5, 5.4, 6.5, 7.4, 8.5, 9.4, 7.8, 6.2];
+        $students = [
+            ['name' => 'Janis Berzins', 'email' => 'j.berzins@gmail.com', 'password' => 'janis123', 'ability' => 8.2],
+            ['name' => 'Anna Ozolina', 'email' => 'anna.ozolina@gmail.com', 'password' => 'anna1234', 'ability' => 3.8],
+            ['name' => 'Peteris Kalnins', 'email' => 'peteris.kalnins@gmail.com', 'password' => 'peteris123', 'ability' => 4.5],
+            ['name' => 'Ilze Gaile', 'email' => 'ilze.gaile@gmail.com', 'password' => 'ilze1234', 'ability' => 5.4],
+            ['name' => 'Maris Liepa', 'email' => 'maris.liepa@gmail.com', 'password' => 'maris123', 'ability' => 6.5],
+            ['name' => 'Liga Dzintare', 'email' => 'liga.dzintare@gmail.com', 'password' => 'liga1234', 'ability' => 7.4],
+            ['name' => 'Andris Vitols', 'email' => 'andris.vitols@gmail.com', 'password' => 'andris123', 'ability' => 8.5],
+            ['name' => 'Santa Vitola', 'email' => 'santa.vitola@gmail.com', 'password' => 'santa123', 'ability' => 9.4],
+            ['name' => 'Raimonds Lazda', 'email' => 'raimonds.lazda@gmail.com', 'password' => 'raimonds123', 'ability' => 7.8],
+            ['name' => 'Kristine Silina', 'email' => 'kristine.silina@gmail.com', 'password' => 'kristine123', 'ability' => 6.2],
+        ];
         $descriptions = config('curriculum.grade_descriptions');
 
-        foreach ($abilities as $index => $ability) {
-            $isDemoStudent = $index === 0;
-            $email = $isDemoStudent
-                ? 'skolens@example.com'
-                : sprintf('skolens%02d@fakelaukums.test', $index);
-
-            $user = User::query()->firstOrNew(['email' => $email]);
-            $user->name = $isDemoStudent ? 'Demo skolēns' : $faker->name();
+        foreach ($students as $student) {
+            $user = User::query()->firstOrNew(['email' => $student['email']]);
+            $user->name = $student['name'];
             $user->email_verified_at = now();
-            $user->password = Hash::make('password');
+            $user->password = Hash::make($student['password']);
             $user->save();
             $user->subjects()->delete();
 
-            $studentAbility = $ability + $faker->randomFloat(1, -0.2, 0.2);
+            $studentAbility = $student['ability'] + $faker->randomFloat(1, -0.2, 0.2);
 
             foreach (config('curriculum.subjects') as $subjectData) {
                 $subject = $user->subjects()->create([

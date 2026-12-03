@@ -39,6 +39,7 @@ class SubjectController extends Controller
 
     public function show(Subject $subject): View
     {
+        $subject = $this->userSubject($subject);
         $subject->load('grades');
 
         return view('subjects.show', compact('subject'));
@@ -46,7 +47,7 @@ class SubjectController extends Controller
 
     public function edit(Subject $subject): View
     {
-        return view('subjects.edit', compact('subject'));
+        return view('subjects.edit', ['subject' => $this->userSubject($subject)]);
     }
 
     public function update(Request $request, Subject $subject): RedirectResponse
@@ -59,15 +60,20 @@ class SubjectController extends Controller
             'passing_grade' => 'required|numeric|min:1|max:10',
         ]);
 
-        $subject->update($validated);
+        $this->userSubject($subject)->update($validated);
 
         return redirect()->route('subjects.index')->with('success', 'Priekšmets atjaunināts!');
     }
 
     public function destroy(Subject $subject): RedirectResponse
     {
-        $subject->delete();
+        $this->userSubject($subject)->delete();
 
         return redirect()->route('subjects.index')->with('success', 'Priekšmets dzēsts!');
+    }
+
+    private function userSubject(Subject $subject): Subject
+    {
+        return Auth::user()->subjects()->findOrFail($subject->id);
     }
 }

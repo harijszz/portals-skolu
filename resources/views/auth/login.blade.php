@@ -38,6 +38,12 @@
             </button>
         </form>
 
+        <div class="mt-4 text-xs text-gray-500 bg-gray-50 border rounded p-3">
+            <p class="font-medium mb-1">Demo konti</p>
+            <p>Piemērs: <code>j.berzins@gmail.com</code> / <code>janis123</code></p>
+            <p>Pārējie 9 konti un paroles — README.md</p>
+        </div>
+
         <p class="mt-4 text-sm text-center text-gray-600">
             Nav konta? <a href="{{ route('register') }}" class="text-indigo-600 hover:underline">Reģistrēties</a>
         </p>

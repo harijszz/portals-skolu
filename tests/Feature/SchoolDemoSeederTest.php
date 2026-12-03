@@ -6,6 +6,7 @@ use App\Models\Grade;
 use App\Models\Subject;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class SchoolDemoSeederTest extends TestCase
@@ -19,12 +20,12 @@ class SchoolDemoSeederTest extends TestCase
         $this->assertDatabaseCount('users', 10);
         $this->assertDatabaseCount('subjects', 120);
         $this->assertGreaterThanOrEqual(10 * 12, Grade::count());
-        $this->assertDatabaseHas('users', ['email' => 'skolens@example.com']);
+        $this->assertDatabaseHas('users', ['email' => 'j.berzins@gmail.com', 'name' => 'Janis Berzins']);
         $this->assertSame(
             collect(config('curriculum.subjects'))->pluck('name')->sort()->values()->all(),
             Subject::query()->pluck('name')->unique()->sort()->values()->all(),
         );
-        $this->assertSame(12, User::query()->where('email', 'skolens@example.com')->first()->subjects()->count());
+        $this->assertSame(12, User::query()->where('email', 'j.berzins@gmail.com')->first()->subjects()->count());
         $this->assertSame(6, Grade::query()->pluck('date')->map(
             fn ($date) => $date->format('Y-m'),
         )->unique()->count());
@@ -42,5 +43,40 @@ class SchoolDemoSeederTest extends TestCase
         $this->assertSame(120, Subject::query()->get()->unique(
             fn (Subject $subject) => $subject->user_id.':'.$subject->name,
         )->count());
+    }
+
+    public function test_each_demo_student_has_own_login(): void
+    {
+        $this->seed();
+
+        $credentials = [
+            'j.berzins@gmail.com' => 'janis123',
+            'anna.ozolina@gmail.com' => 'anna1234',
+            'peteris.kalnins@gmail.com' => 'peteris123',
+            'ilze.gaile@gmail.com' => 'ilze1234',
+            'maris.liepa@gmail.com' => 'maris123',
+            'liga.dzintare@gmail.com' => 'liga1234',
+            'andris.vitols@gmail.com' => 'andris123',
+            'santa.vitola@gmail.com' => 'santa123',
+            'raimonds.lazda@gmail.com' => 'raimonds123',
+            'kristine.silina@gmail.com' => 'kristine123',
+        ];
+
+        foreach ($credentials as $email => $password) {
+            $user = User::query()->where('email', $email)->firstOrFail();
+
+            $this->assertTrue(Hash::check($password, $user->password));
+            $this->assertSame(12, $user->subjects()->count());
+            $this->assertTrue($user->grades()->exists());
+        }
+
+        $this->assertDatabaseMissing('users', ['email' => 'skolens@example.com']);
+
+        $this->post(route('login'), [
+            'email' => 'j.berzins@gmail.com',
+            'password' => 'janis123',
+        ])->assertRedirect(route('dashboard'));
+
+        $this->assertAuthenticatedAs(User::query()->where('email', 'j.berzins@gmail.com')->firstOrFail());
     }
 }

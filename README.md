@@ -27,8 +27,20 @@ Summa tiek lineāri aprēķināta starp diapazona apakšējo un augšējo robež
 
 ## Demo piekļuve
 
-- E-pasts: `skolens@example.com`
-- Parole: `password`
+Katram no 10 demo skolēniem ir savs e-pasts un parole. Pēc pierakstīšanās redzamas tikai viņa paša atzīmes un priekšmeti.
+
+| Vārds | E-pasts | Parole |
+| --- | --- | --- |
+| Janis Berzins | `j.berzins@gmail.com` | `janis123` |
+| Anna Ozolina | `anna.ozolina@gmail.com` | `anna1234` |
+| Peteris Kalnins | `peteris.kalnins@gmail.com` | `peteris123` |
+| Ilze Gaile | `ilze.gaile@gmail.com` | `ilze1234` |
+| Maris Liepa | `maris.liepa@gmail.com` | `maris123` |
+| Liga Dzintare | `liga.dzintare@gmail.com` | `liga1234` |
+| Andris Vitols | `andris.vitols@gmail.com` | `andris123` |
+| Santa Vitola | `santa.vitola@gmail.com` | `santa123` |
+| Raimonds Lazda | `raimonds.lazda@gmail.com` | `raimonds123` |
+| Kristine Silina | `kristine.silina@gmail.com` | `kristine123` |
 
 ## Lokālā palaišana
 
