@@ -45,6 +45,19 @@ class SchoolDemoSeederTest extends TestCase
         )->count());
     }
 
+    public function test_demo_grades_are_diverse_and_not_all_high(): void
+    {
+        $this->seed();
+
+        $values = Grade::query()->pluck('value');
+
+        $this->assertLessThan(1100, $values->count());
+        $this->assertTrue($values->every(fn ($value) => $value >= 1 && $value <= 10));
+        $this->assertTrue($values->contains(fn ($value) => $value <= 3));
+        $this->assertTrue($values->contains(fn ($value) => $value >= 9));
+        $this->assertLessThan(7.5, round($values->avg(), 2));
+    }
+
     public function test_each_demo_student_has_own_login(): void
     {
         $this->seed();
