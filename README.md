@@ -1,6 +1,6 @@
 # Skolu Portāls
 
-Latviešu skolēnu atzīmju uzskaites un mēneša stipendijas aprēķināšanas aplikācija, kas izbuilta ar Laravel 13.
+Latviešu skolēnu atzīmju uzskaites un mēneša stipendijas aprēķināšanas aplikācija, kas izveidota ar Laravel 13.
 
 ## Funkcijas
 
