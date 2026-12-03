@@ -14,7 +14,7 @@ class StudentMonthlyMetricsServiceTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_it_calculates_an_unweighted_average_from_only_the_users_month_grades(): void
+    public function test_it_calculates_the_average_from_only_the_users_month_grades(): void
     {
         $user = User::factory()->create();
         $subject = Subject::factory()->for($user)->create();
@@ -23,12 +23,10 @@ class StudentMonthlyMetricsServiceTest extends TestCase
 
         Grade::factory()->for($subject)->create([
             'value' => 4,
-            'weight' => 10,
             'date' => '2026-09-01',
         ]);
         Grade::factory()->for($subject)->create([
             'value' => 10,
-            'weight' => 0.1,
             'date' => '2026-09-30',
         ]);
         Grade::factory()->for($subject)->create([

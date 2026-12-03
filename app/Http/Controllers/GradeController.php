@@ -41,7 +41,6 @@ class GradeController extends Controller
         $validated = $request->validate([
             'subject_id' => 'required|exists:subjects,id',
             'value' => 'required|numeric|min:1|max:10',
-            'weight' => 'required|numeric|min:0.1|max:10',
             'description' => 'nullable|string|max:255',
             'date' => 'nullable|date',
         ]);
@@ -64,7 +63,6 @@ class GradeController extends Controller
         $validated = $request->validate([
             'subject_id' => 'required|exists:subjects,id',
             'value' => 'required|numeric|min:1|max:10',
-            'weight' => 'required|numeric|min:0.1|max:10',
             'description' => 'nullable|string|max:255',
             'date' => 'nullable|date',
         ]);

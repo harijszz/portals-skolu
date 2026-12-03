@@ -59,7 +59,6 @@ class SchoolDemoSeeder extends Seeder
 
                         $subject->grades()->create([
                             'value' => round($value, 1),
-                            'weight' => $faker->randomElement([1, 1, 1, 2]),
                             'description' => $description,
                             'date' => $date->format('Y-m-d'),
                         ]);

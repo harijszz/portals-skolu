@@ -30,13 +30,6 @@
         </div>
 
         <div class="mb-4">
-            <label class="block text-sm font-medium mb-1">Svars</label>
-            <input type="number" name="weight" step="0.1" min="0.1" max="10" value="{{ old('weight', 1) }}"
-                class="w-full border rounded px-3 py-2 text-sm @error('weight') border-red-400 @enderror">
-            @error('weight') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-        </div>
-
-        <div class="mb-4">
             <label class="block text-sm font-medium mb-1">Apraksts (nav obligāts)</label>
             <input type="text" name="description" value="{{ old('description') }}"
                 class="w-full border rounded px-3 py-2 text-sm">

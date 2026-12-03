@@ -10,7 +10,7 @@ class Grade extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['subject_id', 'value', 'weight', 'description', 'date'];
+    protected $fillable = ['subject_id', 'value', 'description', 'date'];
 
     public function subject(): BelongsTo
     {
@@ -21,7 +21,6 @@ class Grade extends Model
     {
         return [
             'value' => 'decimal:2',
-            'weight' => 'decimal:2',
             'date' => 'date:Y-m-d',
         ];
     }

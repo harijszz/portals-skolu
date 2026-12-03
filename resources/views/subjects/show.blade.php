@@ -52,7 +52,6 @@
                                     {{ $grade->value >= $subject->passing_grade ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }}">
                                     {{ number_format($grade->value, 1) }}
                                 </span>
-                                <span class="text-gray-500">(svars: {{ number_format($grade->weight, 1) }})</span>
                             </div>
                             <div class="flex gap-2">
                                 <span class="text-gray-400 text-xs">{{ $grade->date?->format('d.m.Y') }}</span>

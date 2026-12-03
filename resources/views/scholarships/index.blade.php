@@ -6,7 +6,7 @@
     <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold">Stipendijas kalkulators</h1>
-            <p class="mt-1 text-sm text-gray-500">Vidējais tiek aprēķināts no visām mēneša atzīmēm bez svara ieskaites.</p>
+            <p class="mt-1 text-sm text-gray-500">Vidējais tiek aprēķināts no visām mēneša atzīmēm.</p>
         </div>
 
         <form method="GET" action="{{ route('scholarships.index') }}" class="flex items-end gap-2">
@@ -68,7 +68,6 @@
                                 <th class="pb-2">Datums</th>
                                 <th class="pb-2">Priekšmets</th>
                                 <th class="pb-2">Atzīme</th>
-                                <th class="pb-2">Svars</th>
                                 <th class="pb-2">Darbs</th>
                             </tr>
                         </thead>
@@ -78,7 +77,6 @@
                                     <td class="py-2 whitespace-nowrap text-gray-500">{{ $grade->date->format('d.m.Y') }}</td>
                                     <td class="py-2 font-medium">{{ $grade->subject->name }}</td>
                                     <td class="py-2 font-semibold">{{ number_format((float) $grade->value, 1, ',', '.') }}</td>
-                                    <td class="py-2 text-gray-500">{{ number_format((float) $grade->weight, 1, ',', '.') }}</td>
                                     <td class="py-2 text-gray-500">{{ $grade->description ?? '—' }}</td>
                                 </tr>
                             @endforeach

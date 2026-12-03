@@ -27,12 +27,6 @@
                     value="{{ request('what_if_value') }}"
                     class="border rounded px-3 py-2 text-sm w-24">
             </div>
-            <div>
-                <label class="block text-xs text-gray-500 mb-1">Svars</label>
-                <input type="number" name="what_if_weight" step="0.1" min="0.1" max="10"
-                    value="{{ request('what_if_weight', 1) }}"
-                    class="border rounded px-3 py-2 text-sm w-20">
-            </div>
             <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded text-sm hover:bg-indigo-700">Aprēķināt</button>
         </form>
 

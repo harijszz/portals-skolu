@@ -12,7 +12,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('subject_id')->constrained()->cascadeOnDelete();
             $table->decimal('value', 4, 2);
-            $table->decimal('weight', 3, 2)->default(1.0);
             $table->string('description')->nullable();
             $table->date('date')->nullable();
             $table->timestamps();

@@ -6,8 +6,8 @@ Latviešu skolēnu atzīmju uzskaites un mēneša stipendijas aprēķināšanas 
 
 - Reģistrācija, login un lietotāju datu izolācija
 - Priekšmetu un atzīmju izveidošana, rediģēšana un dzēšana
-- Svērto vidējo aprēķinu un What-if kalkulators
-- Atlasīta mēneša vidējais, kas aprēķināts no visām datētajām atzīmēm bez svara ieskaites
+- Vidējo atzīmju aprēķinu un What-if kalkulators
+- Atlasīta mēneša vidējais, kas aprēķināts no visām datētajām atzīmēm
 - Lineāra stipendijas aprēķināšana un 12 mēnešu vēsture
 - Faker demo dati: 10 skolēni, 12 mācību priekšmeti katram un atzīmes sešiem mēnešiem
 - Kontroldarbu tēmas sagatavotas nākotnes AI konsultanta integrācijai
@@ -23,7 +23,7 @@ Latviešu skolēnu atzīmju uzskaites un mēneša stipendijas aprēķināšanas 
 | 8,00–8,99 | 81–100 € |
 | 9,00–10,00 | 101–120 € |
 
-Summa tiek lineāri aprēķināta starp diapazona apakšējo un augšējo robežu. Vidējais vispirms tiek noapaļināts uz divām decimāldaļām, bet atzīmju svari neietekmē stipendijas aprēķinu.
+Summa tiek lineāri aprēķināta starp diapazona apakšējo un augšējo robežu. Vidējais vispirms tiek noapaļināts uz divām decimāldaļām.
 
 ## Demo piekļuve
 

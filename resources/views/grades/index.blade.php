@@ -30,7 +30,6 @@
                     <tr class="border-b bg-gray-50 text-left text-gray-500">
                         <th class="p-3">Priekšmets</th>
                         <th class="p-3">Atzīme</th>
-                        <th class="p-3">Svars</th>
                         <th class="p-3">Apraksts</th>
                         <th class="p-3">Datums</th>
                         <th class="p-3"></th>
@@ -46,7 +45,6 @@
                                     {{ number_format($grade->value, 1) }}
                                 </span>
                             </td>
-                            <td class="p-3 text-gray-500">{{ number_format($grade->weight, 1) }}</td>
                             <td class="p-3 text-gray-500">{{ $grade->description ?? '-' }}</td>
                             <td class="p-3 text-gray-500">{{ $grade->date?->format('d.m.Y') ?? '-' }}</td>
                             <td class="p-3 flex gap-2">

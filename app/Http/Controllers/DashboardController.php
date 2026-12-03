@@ -44,14 +44,7 @@ class DashboardController extends Controller
             return null;
         }
 
-        $totalWeight = $allGrades->sum('weight');
-        if ($totalWeight == 0) {
-            return null;
-        }
-
-        $weightedSum = $allGrades->sum(fn ($g) => $g->value * $g->weight);
-
-        return round($weightedSum / $totalWeight, 2);
+        return round($allGrades->avg(fn ($g) => (float) $g->value), 2);
     }
 
     public function calculator(Request $request): View
@@ -65,14 +58,14 @@ class DashboardController extends Controller
             $subject = Subject::with('grades')->findOrFail($request->subject_id);
             $whatIfGrades = $subject->grades->toArray();
             $whatIfGrades[] = [
-                'value' => $request->what_if_value,
-                'weight' => $request->what_if_weight ?? 1,
+                'value' => (float) $request->what_if_value,
                 'description' => '(what-if)',
             ];
 
-            $totalWeight = collect($whatIfGrades)->sum('weight');
-            $weightedSum = collect($whatIfGrades)->sum(fn ($g) => $g['value'] * $g['weight']);
-            $whatIfAverage = $totalWeight > 0 ? round($weightedSum / $totalWeight, 2) : null;
+            $whatIfAverage = round(
+                collect($whatIfGrades)->avg(fn ($g) => (float) $g['value']),
+                2,
+            );
         }
 
         return view('calculator', compact('subjects', 'whatIfGrades', 'whatIfAverage'));
@@ -84,9 +77,9 @@ class DashboardController extends Controller
             return null;
         }
 
-        $totalWeight = $subject->grades->sum('weight');
-        $weightedSum = $subject->grades->sum(fn ($g) => $g->value * $g->weight);
-        $needed = ($subject->passing_grade * ($totalWeight + 1) - $weightedSum) / 1;
+        $gradeCount = $subject->grades->count();
+        $gradeSum = $subject->grades->sum(fn ($g) => (float) $g->value);
+        $needed = $subject->passing_grade * ($gradeCount + 1) - $gradeSum;
 
         return round($needed, 2);
     }

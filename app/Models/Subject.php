@@ -29,14 +29,7 @@ class Subject extends Model
             return null;
         }
 
-        $totalWeight = $this->grades->sum('weight');
-        if ($totalWeight == 0) {
-            return null;
-        }
-
-        $weightedSum = $this->grades->sum(fn ($g) => $g->value * $g->weight);
-
-        return round($weightedSum / $totalWeight, 2);
+        return round($this->grades->avg(fn ($g) => (float) $g->value), 2);
     }
 
     public function willPass(): ?bool
