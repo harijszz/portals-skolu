@@ -11,7 +11,7 @@ class GradeFactory extends Factory
     {
         return [
             'subject_id' => Subject::factory(),
-            'value' => fake('lv_LV')->randomFloat(1, 1, 10),
+            'value' => fake('lv_LV')->numberBetween(1, 10),
             'description' => fake('lv_LV')->randomElement(config('curriculum.grade_descriptions')),
             'date' => fake('lv_LV')->dateTimeBetween('-6 months', 'now')->format('Y-m-d'),
         ];

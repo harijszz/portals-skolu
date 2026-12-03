@@ -24,7 +24,7 @@
 
         <div class="mb-4">
             <label class="block text-sm font-medium mb-1">Atzīme (1-10)</label>
-            <input type="number" name="value" step="0.1" min="1" max="10" value="{{ old('value') }}" required
+            <input type="number" name="value" step="1" min="1" max="10" value="{{ old('value') }}" required
                 class="w-full border rounded px-3 py-2 text-sm @error('value') border-red-400 @enderror">
             @error('value') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
         </div>

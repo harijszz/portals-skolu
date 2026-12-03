@@ -76,7 +76,7 @@
                                 <tr class="border-b last:border-0">
                                     <td class="py-2 whitespace-nowrap text-gray-500">{{ $grade->date->format('d.m.Y') }}</td>
                                     <td class="py-2 font-medium">{{ $grade->subject->name }}</td>
-                                    <td class="py-2 font-semibold">{{ number_format((float) $grade->value, 1, ',', '.') }}</td>
+                                    <td class="py-2 font-semibold">{{ (int) $grade->value }}</td>
                                     <td class="py-2 text-gray-500">{{ $grade->description ?? '—' }}</td>
                                 </tr>
                             @endforeach

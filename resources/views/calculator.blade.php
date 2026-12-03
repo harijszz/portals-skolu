@@ -23,12 +23,22 @@
             </div>
             <div>
                 <label class="block text-xs text-gray-500 mb-1">What-if atzīme</label>
-                <input type="number" name="what_if_value" step="0.1" min="1" max="10"
+                <input type="number" name="what_if_value" step="1" min="1" max="10"
                     value="{{ request('what_if_value') }}"
                     class="border rounded px-3 py-2 text-sm w-24">
             </div>
             <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded text-sm hover:bg-indigo-700">Aprēķināt</button>
         </form>
+
+        @if ($errors->any())
+            <div class="mt-4 rounded border border-red-300 bg-red-100 px-4 py-3 text-sm text-red-800">
+                <ul class="list-disc pl-5">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
         @if ($whatIfAverage !== null)
             <div class="mt-4 p-4 bg-indigo-50 rounded">
@@ -61,7 +71,7 @@
                             <td class="py-2">
                                 @forelse ($subject->grades as $grade)
                                     <span class="inline-block px-1.5 py-0.5 rounded text-xs font-medium {{ $grade->value >= $subject->passing_grade ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }}">
-                                        {{ number_format($grade->value, 1) }}
+                                        {{ (int) $grade->value }}
                                     </span>
                                 @empty
                                     <span class="text-gray-400 italic">-</span>

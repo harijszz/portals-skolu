@@ -48,7 +48,7 @@ class SchoolDemoSeeder extends Seeder
                     $gradeCount = $faker->numberBetween(1, 3);
 
                     for ($gradeIndex = 0; $gradeIndex < $gradeCount; $gradeIndex++) {
-                        $value = max(1, min(10, $subjectAbility + $faker->randomFloat(1, -1.1, 1.1)));
+                        $value = max(1, min(10, (int) round($subjectAbility + $faker->randomFloat(1, -1.1, 1.1))));
                         $description = $faker->boolean(65) && $subjectData['topics'] !== []
                             ? 'Kontroldarba: '.$faker->randomElement($subjectData['topics'])
                             : $faker->randomElement($descriptions);
@@ -58,7 +58,7 @@ class SchoolDemoSeeder extends Seeder
                         );
 
                         $subject->grades()->create([
-                            'value' => round($value, 1),
+                            'value' => $value,
                             'description' => $description,
                             'date' => $date->format('Y-m-d'),
                         ]);

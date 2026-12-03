@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('grades', function (Blueprint $table) {
             $table->id();
             $table->foreignId('subject_id')->constrained()->cascadeOnDelete();
-            $table->decimal('value', 4, 2);
+            $table->unsignedTinyInteger('value');
             $table->string('description')->nullable();
             $table->date('date')->nullable();
             $table->timestamps();

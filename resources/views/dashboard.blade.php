@@ -53,7 +53,7 @@
                             @foreach ($item->grades as $grade)
                                 <span class="inline-block px-2 py-0.5 rounded text-xs font-medium
                                     {{ $grade->value >= $item->subject->passing_grade ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }}">
-                                    {{ number_format($grade->value, 1) }}
+                                    {{ (int) $grade->value }}
                                 </span>
                             @endforeach
                         </div>

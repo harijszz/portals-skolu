@@ -51,14 +51,19 @@ class DashboardController extends Controller
     {
         $subjects = Auth::user()->subjects()->with('grades')->orderBy('name')->get();
 
+        $validated = $request->validate([
+            'subject_id' => ['nullable', 'integer', 'exists:subjects,id'],
+            'what_if_value' => ['nullable', 'integer', 'between:1,10'],
+        ]);
+
         $whatIfGrades = [];
         $whatIfAverage = null;
 
-        if ($request->has('subject_id') && $request->has('what_if_value')) {
-            $subject = Subject::with('grades')->findOrFail($request->subject_id);
+        if ($request->filled('subject_id') && $request->filled('what_if_value')) {
+            $subject = Auth::user()->subjects()->with('grades')->findOrFail($validated['subject_id']);
             $whatIfGrades = $subject->grades->toArray();
             $whatIfGrades[] = [
-                'value' => (float) $request->what_if_value,
+                'value' => (int) $validated['what_if_value'],
                 'description' => '(what-if)',
             ];
 

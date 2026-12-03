@@ -20,7 +20,7 @@ class Grade extends Model
     protected function casts(): array
     {
         return [
-            'value' => 'decimal:2',
+            'value' => 'integer',
             'date' => 'date:Y-m-d',
         ];
     }
