@@ -6,7 +6,7 @@ Latviešu skolēnu atzīmju uzskaites un mēneša stipendijas aprēķināšanas 
 
 - Reģistrācija, login un lietotāju datu izolācija
 - Priekšmetu un atzīmju izveidošana, rediģēšana un dzēšana
-- Vidējo atzīmju aprēķinu un What-if kalkulators
+- Vidējo atzīmju aprēķinu un nākamās atzīmes simulāciju
 - Atlasīta mēneša vidējais, kas aprēķināts no visām datētajām atzīmēm
 - Fiksēta stipendija trijos diapazonos un 12 mēnešu vēsture
 - Faker demo dati: 10 skolēni, 12 mācību priekšmeti katram un atzīmes sešiem mēnešiem

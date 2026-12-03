@@ -6,7 +6,7 @@
     <h1 class="text-2xl font-bold mb-6">Atzīmju kalkulators</h1>
 
     <div class="bg-white rounded shadow p-6 mb-6">
-        <h2 class="font-semibold mb-3">What-if kalkulators</h2>
+        <h2 class="font-semibold mb-3">Nākamās atzīmes simulācija</h2>
         <p class="text-sm text-gray-500 mb-4">Aprēķini, kāda būtu tava vidējā atzīme, ja saņemtu vēl vienu atzīmi.</p>
 
         <form method="GET" action="{{ route('calculator') }}" class="flex flex-wrap gap-3 items-end">
@@ -22,7 +22,7 @@
                 </select>
             </div>
             <div>
-                <label class="block text-xs text-gray-500 mb-1">What-if atzīme</label>
+                <label class="block text-xs text-gray-500 mb-1">Iespējamā atzīme</label>
                 <input type="number" name="what_if_value" step="1" min="1" max="10"
                     value="{{ request('what_if_value') }}"
                     class="border rounded px-3 py-2 text-sm w-24">
@@ -43,7 +43,7 @@
         @if ($whatIfAverage !== null)
             <div class="mt-4 p-4 bg-indigo-50 rounded">
                 <p class="text-sm text-gray-600">
-                    What-if vidējā atzīme:
+                    Prognozētā vidējā atzīme:
                     <strong class="text-lg text-indigo-700">{{ number_format($whatIfAverage, 2) }}</strong>
                 </p>
             </div>

@@ -64,7 +64,7 @@ class DashboardController extends Controller
             $whatIfGrades = $subject->grades->toArray();
             $whatIfGrades[] = [
                 'value' => (int) $validated['what_if_value'],
-                'description' => '(what-if)',
+                'description' => '(simulācija)',
             ];
 
             $whatIfAverage = round(
