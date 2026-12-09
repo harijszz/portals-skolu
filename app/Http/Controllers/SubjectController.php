@@ -10,11 +10,20 @@ use Illuminate\View\View;
 
 class SubjectController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $subjects = Auth::user()->subjects()->with('grades')->orderBy('name')->get();
+        $semesterFilter = $request->query('semester', 'all');
 
-        return view('subjects.index', compact('subjects'));
+        $query = Auth::user()->subjects()->with('grades')->orderBy('name');
+        if ($semesterFilter !== 'all' && in_array($semesterFilter, ['whole_year', '1', '2'], true)) {
+            $query->where('semester', $semesterFilter);
+        } else {
+            $semesterFilter = 'all';
+        }
+
+        $subjects = $query->get();
+
+        return view('subjects.index', compact('subjects', 'semesterFilter'));
     }
 
     public function create(): View

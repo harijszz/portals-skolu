@@ -3,9 +3,20 @@
 @section('title', 'Priekšmeti')
 
 @section('content')
-    <div class="flex justify-between items-center mb-6">
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
         <h1 class="text-2xl font-bold">Priekšmeti</h1>
-        <a href="{{ route('subjects.create') }}" class="bg-indigo-600 text-white px-4 py-2 rounded text-sm hover:bg-indigo-700">+ Pievienot</a>
+        <div class="flex flex-wrap items-center gap-3">
+            <form method="GET" action="{{ route('subjects.index') }}" class="flex items-center gap-2">
+                <label for="semester" class="text-sm text-gray-600">Semestris:</label>
+                <select id="semester" name="semester" onchange="this.form.submit()" class="border rounded px-2 py-1.5 text-sm">
+                    <option value="all" {{ $semesterFilter === 'all' ? 'selected' : '' }}>Visi</option>
+                    <option value="whole_year" {{ $semesterFilter === 'whole_year' ? 'selected' : '' }}>Viss gads</option>
+                    <option value="1" {{ $semesterFilter === '1' ? 'selected' : '' }}>1. semestris</option>
+                    <option value="2" {{ $semesterFilter === '2' ? 'selected' : '' }}>2. semestris</option>
+                </select>
+            </form>
+            <a href="{{ route('subjects.create') }}" class="bg-indigo-600 text-white px-4 py-2 rounded text-sm hover:bg-indigo-700">+ Pievienot</a>
+        </div>
     </div>
 
     @if ($subjects->isEmpty())

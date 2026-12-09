@@ -3,7 +3,18 @@
 @section('title', 'Panākumu pārskats')
 
 @section('content')
-    <h1 class="text-2xl font-bold mb-6">Panākumu pārskats</h1>
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+        <h1 class="text-2xl font-bold">Panākumu pārskats</h1>
+        <form method="GET" action="{{ route('dashboard') }}" class="flex items-center gap-2">
+            <label for="semester" class="text-sm text-gray-600">Semestris:</label>
+            <select id="semester" name="semester" onchange="this.form.submit()" class="border rounded px-2 py-1.5 text-sm">
+                <option value="all" {{ $semesterFilter === 'all' ? 'selected' : '' }}>Visi</option>
+                <option value="whole_year" {{ $semesterFilter === 'whole_year' ? 'selected' : '' }}>Viss gads</option>
+                <option value="1" {{ $semesterFilter === '1' ? 'selected' : '' }}>1. semestris</option>
+                <option value="2" {{ $semesterFilter === '2' ? 'selected' : '' }}>2. semestris</option>
+            </select>
+        </form>
+    </div>
 
     @if ($stats->subjectCount > 0)
         <div class="grid gap-4 mb-8 md:grid-cols-4">

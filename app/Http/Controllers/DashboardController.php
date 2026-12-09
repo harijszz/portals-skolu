@@ -9,9 +9,18 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $subjects = Auth::user()->subjects()->with('grades')->orderBy('name')->get();
+        $semesterFilter = $request->query('semester', 'all');
+
+        $query = Auth::user()->subjects()->with('grades')->orderBy('name');
+        if ($semesterFilter !== 'all' && in_array($semesterFilter, ['whole_year', '1', '2'], true)) {
+            $query->where('semester', $semesterFilter);
+        } else {
+            $semesterFilter = 'all';
+        }
+
+        $subjects = $query->get();
 
         $summary = $subjects->map(function ($subject) {
             $average = $subject->average();
@@ -34,7 +43,7 @@ class DashboardController extends Controller
             'failingCount' => $summary->filter(fn ($s) => $s->willPass === false)->count(),
         ];
 
-        return view('dashboard', compact('summary', 'subjects', 'stats'));
+        return view('dashboard', compact('summary', 'subjects', 'stats', 'semesterFilter'));
     }
 
     private function overallAverage($subjects): ?float
